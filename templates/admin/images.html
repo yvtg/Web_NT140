@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block title %}Manage Images{% endblock %}
+
+{% block content %}
+<div class="card" style="max-width: 1200px;">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+        <h2>Manage Images</h2>
+        <a href="{{ url_for('index') }}" class="btn">Upload New</a>
+    </div>
+
+    <div class="gallery-grid">
+        {% for image_url in images %}
+        <div class="gallery-item">
+            <img src="{{ url_for('stream_image', filename=image_url) }}" loading="lazy" alt="Image">
+            <div
+                style="position: absolute; bottom: 0; left: 0; right: 0; background: rgba(0,0,0,0.8); padding: 0.5rem; display: flex; justify-content: space-between; align-items: center;">
+                <span
+                    style="font-size: 0.8rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 150px;">{{
+                    image_url }}</span>
+                <a href="{{ url_for('admin_delete_image', filename=image_url) }}"
+                    onclick="return confirm('Delete this image?')"
+                    style="color: var(--error); text-decoration: none; padding: 0.25rem 0.5rem; background: rgba(255,0,0,0.1); border-radius: 4px;">Delete</a>
+            </div>
+        </div>
+        {% else %}
+        <div style="grid-column: 1/-1; text-align: center; padding: 4rem;">
+            <p style="color: var(--text-muted);">No images found on SFTP.</p>
+        </div>
+        {% endfor %}
+    </div>
+
+    <div style="margin-top: 2rem;">
+        <a href="{{ url_for('admin_dashboard') }}" style="color: var(--text-muted);">Back to Dashboard</a>
+    </div>
+</div>
+{% endblock %}

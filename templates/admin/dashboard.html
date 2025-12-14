@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard{% endblock %}
+
+{% block content %}
+<div class="card" style="max-width: 800px;">
+    <h1>Admin Dashboard</h1>
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 2rem;">
+        <div style="background: rgba(255,255,255,0.05); padding: 2rem; border-radius: 1rem; text-align: center;">
+            <h2>Users Management</h2>
+            <p style="margin-bottom: 1rem; color: var(--text-muted);">Add, edit, or delete users.</p>
+            <a href="{{ url_for('admin_users') }}" class="btn">Manage Users</a>
+        </div>
+        <div style="background: rgba(255,255,255,0.05); padding: 2rem; border-radius: 1rem; text-align: center;">
+            <h2>Image Management</h2>
+            <p style="margin-bottom: 1rem; color: var(--text-muted);">View and delete uploaded images.</p>
+            <a href="{{ url_for('admin_images') }}" class="btn">Manage Images</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

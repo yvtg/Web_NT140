@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block title %}{{ 'Edit User' if edit else 'Add User' }}{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2>{{ 'Edit User' if edit else 'Add User' }}</h2>
+    <form method="POST">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+        <div class="form-group">
+            <label for="username">Username</label>
+            <input type="text" id="username" name="username" value="{{ user.username if user else '' }}" required>
+        </div>
+        <div class="form-group">
+            <label for="password">{{ 'New Password' if edit else 'Password' }}</label>
+            <input type="password" id="password" name="password" {{ 'required' if not edit else '' }}>
+            {% if edit %}
+            <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 0.5rem;">Leave blank to keep current
+                password</p>
+            {% endif %}
+        </div>
+
+        <div class="form-group" style="display: flex; align-items: center; gap: 0.5rem;">
+            <input type="checkbox" id="is_admin" name="is_admin" style="width: auto;" {% if user and user.is_admin
+                %}checked{% endif %}>
+            <label for="is_admin" style="margin-bottom: 0;">Is Admin?</label>
+        </div>
+
+        <div style="display: flex; gap: 1rem; margin-top: 2rem;">
+            <button type="submit" style="flex: 1;">Save</button>
+            <a href="{{ url_for('admin_users') }}" class="btn"
+                style="flex: 1; background: var(--surface); border: 1px solid rgba(255,255,255,0.1);">Cancel</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

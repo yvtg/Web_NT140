@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}Gallery{% endblock %}
+
+{% block content %}
+<div class="gallery-header" style="margin-bottom: 2rem;">
+    <h1>Image Gallery</h1>
+    <p style="color: var(--text-muted);">Explore the collection</p>
+</div>
+
+<div class="gallery-grid">
+    {% for image_url in images %}
+    <div class="gallery-item">
+        <img src="{{ image_url }}" loading="lazy" alt="Gallery Image">
+    </div>
+    {% else %}
+    <div style="grid-column: 1/-1; text-align: center; padding: 4rem;">
+        <p style="color: var(--text-muted);">No images found. <a href="{{ url_for('index') }}"
+                style="color: var(--primary);">Upload one!</a></p>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

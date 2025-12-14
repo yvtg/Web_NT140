@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div style="text-align: center; margin-bottom: 2rem;">
+    <h1>Upload Image</h1>
+    <p style="color: var(--text-muted);">Share your moments with the world</p>
+</div>
+
+<div class="card">
+    <form method="POST" enctype="multipart/form-data">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+        <label class="upload-area" for="file-input" style="cursor: pointer; display: block;">
+            <div style="font-size: 3rem; margin-bottom: 1rem;">☁️</div>
+            <h3>Click to Upload</h3>
+            <p style="color: var(--text-muted);">Supported formats: PNG, JPG, GIF</p>
+            <input type="file" name="file" id="file-input" style="display: none">
+        </label>
+    </form>
+</div>
+{% endblock %}

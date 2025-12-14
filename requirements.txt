@@ -1,0 +1,10 @@
+Flask
+paramiko
+flask-sqlalchemy
+flask-login
+python-dotenv
+flask-wtf
+flask-talisman
+flask-limiter
+email-validator
+werkzeug
